@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TASKFLOW — To-Do App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="logo">✦ Taskflow</div>
+    <h1>Your Tasks,<br><span>Organized.</span></h1>
+    <div class="date-chip">
+      <span class="dot"></span>
+      <span id="current-date"></span>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Total</div>
+      <div class="stat-value" id="stat-total">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Done</div>
+      <div class="stat-value" id="stat-done">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pending</div>
+      <div class="stat-value" id="stat-pending">0</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-header">
+      <span>Progress</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-row">
+      <input class="task-input" id="task-input" type="text" placeholder="Add a new task…" maxlength="120"/>
+      <button class="add-btn" onclick="addTask()">+ Add</button>
+    </div>
+    <div class="priority-row">
+      <button class="priority-btn active-high" onclick="setPriority('high', this)">🔴 High</button>
+      <button class="priority-btn" onclick="setPriority('med', this)">🟠 Medium</button>
+      <button class="priority-btn" onclick="setPriority('low', this)">🟢 Low</button>
+    </div>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="setFilter('all', this)">All</button>
+    <button class="filter-tab" onclick="setFilter('active', this)">Active</button>
+    <button class="filter-tab" onclick="setFilter('done', this)">Completed</button>
+    <button class="filter-tab" onclick="setFilter('high', this)">🔴 High</button>
+  </div>
+
+  <div class="task-list" id="task-list"></div>
+
+  <button class="clear-btn" onclick="clearDone()">Clear Completed</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
